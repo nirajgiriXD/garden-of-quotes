@@ -51,7 +51,7 @@ Welcome to the `Garden of Quotes`, a serene space where wisdom, inspiration, and
    npm run dev
    ```
 
-Requires Node.js 20.19+ or 22.12+.
+Requires Node.js 22.22.2+, 24.15+ or 26+.
 
 ## Scripts
 
