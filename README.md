@@ -114,3 +114,5 @@ Contributions are encouraged! Whether it's fixing a bug, enhancing features, or 
 ## License
 
 This project is licensed under the [CC0 1.0 Universal](https://creativecommons.org/).
+
+Around 4,000 of the quotes in `public/quotes.json` come from [Wikiquote](https://en.wikiquote.org/), whose text is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) rather than CC0. They were selected, lightly edited and tagged for this project.
