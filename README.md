@@ -18,6 +18,10 @@ Welcome to the `Garden of Quotes`, a serene space where wisdom, inspiration, and
 
 - **Keyboard First:** <kbd>Space</kbd> or <kbd>N</kbd> draws another quote, and every control is reachable by keyboard.
 
+- **Favourites:** Press the heart to keep a quote, and find it again in the favourites list. They are saved in your browser only.
+
+- **Living Garden:** A 3D meadow sways in the wind behind each quote, parts around your pointer, and shifts its colours to match the quote's tags.
+
 - **Light & Dark:** The theme follows your system by default and can be pinned either way.
 
 - **Responsive Design:** A single layout that reads well from small phones through to large desktop displays.
@@ -82,10 +86,11 @@ dependencies, which keeps them directly unit-testable.
 ## Data Format
 
 - The quotes data is stored in `public/quotes.json`.
-- Each data entry consists of three key-value pairs:
+- Each data entry consists of four key-value pairs:
   - `"quote"`: The text of the quote.
   - `"author"`: The author of the quote (an empty string shows as `Unknown`).
   - `"tags"`: An array of tags associated with the quote (an empty array shows as `general`).
+  - `"id"`: A unique UUID. Make one for a new quote with `node -p "crypto.randomUUID()"`, and never change it afterwards, because visitors' favourites are saved by it.
 
 ## Format Example
 
@@ -95,7 +100,8 @@ dependencies, which keeps them directly unit-testable.
     {
       "quote": "Your quote text here.",
       "author": "Author Name",
-      "tags": ["inspiration", "motivation", "wisdom", "love", "leadership"]
+      "tags": ["inspiration", "motivation", "wisdom", "love", "leadership"],
+      "id": "3f2b8c1e-5d47-4a90-9e61-7c0d2ab4f853"
     }
   ]
 }

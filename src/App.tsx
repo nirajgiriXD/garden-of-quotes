@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { GardenBackdrop } from "@/components/garden-backdrop";
 import { QuoteCard } from "@/components/quote-card";
 import { QuoteCardSkeleton } from "@/components/quote-card-skeleton";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatusPanel } from "@/components/status-panel";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useFavourites } from "@/hooks/use-favourites";
 import { useQuotes } from "@/hooks/use-quotes";
 import {
   ANY_TAG,
@@ -18,6 +19,7 @@ import type { Quote } from "@/types/quote";
 
 const App = () => {
   const { quotes, tags, tagCounts, status, error, reload } = useQuotes();
+  const { ids: favouriteIds, toggle: toggleFavourite } = useFavourites();
 
   const [chosenQuote, setChosenQuote] = useState<Quote | undefined>(undefined);
   const [selectedTag, setSelectedTag] = useState<string>(ANY_TAG);
@@ -71,6 +73,13 @@ const App = () => {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [showRandomQuote]);
 
+  // Ids whose quote has since left the collection are quietly skipped.
+  const favourites = useMemo(
+    () =>
+      favouriteIds.flatMap((id) => quotes.find((item) => item.id === id) ?? []),
+    [favouriteIds, quotes],
+  );
+
   const hasMatches = useMemo(
     () => quotesForTag(quotes, selectedTag).length > 0,
     [quotes, selectedTag],
@@ -78,10 +87,11 @@ const App = () => {
 
   return (
     <TooltipProvider>
-      <div className="bg-garden flex min-h-dvh flex-col">
+      <div className="bg-garden relative isolate flex min-h-dvh flex-col">
+        <GardenBackdrop tags={quote?.tags} />
         <SiteHeader quotes={quotes} onSelectQuote={setChosenQuote} />
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
+        <main className="mx-auto flex w-full max-w-208 flex-1 flex-col items-center justify-center px-4 pt-10 pb-28 sm:px-6 sm:pt-16">
           {status === "loading" && <QuoteCardSkeleton />}
 
           {status === "error" && (
@@ -119,28 +129,17 @@ const App = () => {
           )}
 
           {status === "ready" && quote && hasMatches && (
-            <>
-              <QuoteCard
-                quote={quote}
-                tags={tags}
-                tagCounts={tagCounts}
-                selectedTag={selectedTag}
-                onTagChange={handleTagChange}
-                onNewQuote={showRandomQuote}
-              />
-
-              <p className="text-muted-foreground mt-6 hidden text-xs sm:block">
-                Press{" "}
-                <kbd className="bg-muted rounded px-1.5 py-0.5 font-sans font-medium">
-                  Space
-                </kbd>{" "}
-                for another quote, or{" "}
-                <kbd className="bg-muted rounded px-1.5 py-0.5 font-sans font-medium">
-                  /
-                </kbd>{" "}
-                to search.
-              </p>
-            </>
+            <QuoteCard
+              quote={quote}
+              tags={tags}
+              tagCounts={tagCounts}
+              selectedTag={selectedTag}
+              onTagChange={handleTagChange}
+              onNewQuote={showRandomQuote}
+              favourites={favourites}
+              onToggleFavourite={(item) => toggleFavourite(item.id)}
+              onSelectQuote={setChosenQuote}
+            />
           )}
 
           {/* Announce quote changes to assistive technology. */}
@@ -148,8 +147,6 @@ const App = () => {
             {quote ? `${quote.quote} — ${authorLabel(quote)}` : ""}
           </p>
         </main>
-
-        <SiteFooter quoteCount={quotes.length} />
       </div>
     </TooltipProvider>
   );

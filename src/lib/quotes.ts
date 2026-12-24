@@ -3,9 +3,13 @@ import type { Quote } from "@/types/quote";
 /** The tag that means "don't filter at all". */
 export const ANY_TAG = "any";
 
-/** Quotes are served straight from the repository's `main` branch. */
-export const QUOTES_ENDPOINT =
-  "https://raw.githubusercontent.com/nirajgiriXD/garden-of-quotes/main/public/quotes.json";
+/**
+ * Quotes are served straight from the repository's `main` branch, except in
+ * development, where the working copy shows edits before they are merged.
+ */
+export const QUOTES_ENDPOINT = import.meta.env.DEV
+  ? `${import.meta.env.BASE_URL}quotes.json`
+  : "https://raw.githubusercontent.com/nirajgiriXD/garden-of-quotes/main/public/quotes.json";
 
 /** Shown when a quote carries no attribution. */
 export const UNKNOWN_AUTHOR = "Unknown";
@@ -13,7 +17,7 @@ export const UNKNOWN_AUTHOR = "Unknown";
 /** Shown when a quote carries no tags of its own. */
 export const DEFAULT_TAG_LABEL = "general";
 
-function isQuote(value: unknown): value is Quote {
+function isQuote(value: unknown): value is Omit<Quote, "id"> & { id?: unknown } {
   if (typeof value !== "object" || value === null) return false;
 
   const candidate = value as Record<string, unknown>;
@@ -37,7 +41,13 @@ export function parseQuotesPayload(payload: unknown): Quote[] {
 
   if (!Array.isArray(data)) return [];
 
-  return data.filter(isQuote);
+  // A copy cached before ids existed still loads, with the text standing in.
+  return data
+    .filter(isQuote)
+    .map((entry) => ({
+      ...entry,
+      id: typeof entry.id === "string" && entry.id ? entry.id : entry.quote,
+    }));
 }
 
 /**

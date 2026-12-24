@@ -27,12 +27,12 @@ export const navLinks: NavLink[] = [
     id: "contribute",
     external: true,
   },
-  {
-    name: "Add Quote",
-    href: "https://github.com/nirajgiriXD/garden-of-quotes/discussions/new?category=quote",
-    id: "add-quote",
-    external: true,
-  },
 ];
 
-export const repositoryUrl = "https://github.com/nirajgiriXD/garden-of-quotes";
+/** Kept apart because the header shows it as a button. */
+export const addQuoteLink: NavLink = {
+  name: "Add Quote",
+  href: "https://github.com/nirajgiriXD/garden-of-quotes/discussions/new?category=quote",
+  id: "add-quote",
+  external: true,
+};

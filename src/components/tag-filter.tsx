@@ -44,7 +44,7 @@ export function TagFilter({
           aria-expanded={open}
           aria-label={`Filter by tag, currently ${formatTag(value)}`}
           disabled={disabled}
-          className="w-full justify-between font-normal sm:w-52"
+          className="min-w-0 flex-1 justify-between font-normal sm:w-40 sm:flex-none"
         >
           <span className="flex min-w-0 items-center gap-2">
             <TagIcon className="text-muted-foreground" />

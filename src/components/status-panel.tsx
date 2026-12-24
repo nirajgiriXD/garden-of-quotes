@@ -21,7 +21,7 @@ export function StatusPanel({
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className="bg-card ring-border/60 flex w-full flex-col items-center gap-4 rounded-2xl p-10 text-center shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] ring-1 sm:p-14"
+      className="glass-panel flex w-full flex-col items-center gap-4 p-10 text-center sm:p-14"
     >
       <span
         className={
