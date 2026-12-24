@@ -1,8 +1,8 @@
-import { ArrowUpRightIcon, MenuIcon, SearchIcon } from "lucide-react";
+import { ArrowUpRightIcon, MenuIcon, PlusIcon, SearchIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
-import { homeUrl, navLinks } from "@/components/nav-links";
+import { addQuoteLink, homeUrl, navLinks } from "@/components/nav-links";
 import { QuoteSearch } from "@/components/quote-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -52,31 +52,33 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
   }, []);
 
   return (
-    <header className="bg-background/80 sticky top-0 z-40 w-full border-b backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+    <header className="pointer-events-none sticky top-0 z-40 w-full px-4 pt-3 sm:px-6 sm:pt-4">
+      {/* A floating pill in the same frosted glass as the quote card. */}
+      <div className="glass-panel pointer-events-auto mx-auto flex h-14 w-full max-w-5xl items-center gap-2 pr-2.5 pl-3">
         <a
           href={homeUrl}
-          className="flex min-w-0 items-center gap-2.5 rounded-md"
+          className="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
           aria-label="Garden of Quotes, home"
         >
-          <BrandMark className="shrink-0" />
+          <BrandMark className="shrink-0 transition-transform duration-500 ease-out group-hover:rotate-12" />
           <span className="truncate font-serif text-base font-semibold tracking-tight sm:text-lg">
             Garden of Quotes
           </span>
         </a>
 
-        <nav aria-label="Main" className="ml-4 hidden items-center lg:flex">
+        <nav aria-label="Main" className="ml-3 hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) => (
             <Button
               key={link.id}
               asChild
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="text-foreground/70 hover:bg-foreground/6 hover:text-foreground aria-[current=page]:bg-foreground/8 aria-[current=page]:text-foreground rounded-full px-3.5"
             >
               <a
                 id={link.id}
                 href={link.href}
+                aria-current={link.external ? undefined : "page"}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noreferrer" : undefined}
               >
@@ -86,16 +88,16 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
           {/* Desktop: a search affordance that reads like a field. */}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="text-muted-foreground bg-card hover:bg-secondary hidden h-9 w-64 items-center gap-2 rounded-md border px-3 text-sm transition-colors md:flex"
+            className="text-foreground/65 bg-foreground/5 hover:bg-foreground/8 hidden h-9 w-52 items-center gap-2 rounded-full pr-2 pl-3.5 text-sm transition-colors md:flex"
           >
             <SearchIcon className="size-4 shrink-0" />
             <span className="flex-1 text-left">Search quotes…</span>
-            <kbd className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-sans text-[0.6875rem] font-medium">
+            <kbd className="bg-card text-foreground/70 grid size-5.5 place-items-center rounded-full font-sans text-xs font-medium shadow-xs">
               /
             </kbd>
           </button>
@@ -103,11 +105,29 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="md:hidden"
+            className="hover:bg-foreground/6 rounded-full md:hidden"
             onClick={() => setSearchOpen(true)}
             aria-label="Search quotes"
           >
             <SearchIcon />
+          </Button>
+
+          {/* Tinted, so "New quote" stays the one solid button on the page. */}
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="bg-primary/12 text-primary hover:bg-primary/20 hover:text-primary hidden rounded-full lg:inline-flex"
+          >
+            <a
+              id={addQuoteLink.id}
+              href={addQuoteLink.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <PlusIcon />
+              {addQuoteLink.name}
+            </a>
           </Button>
 
           <ThemeToggle />
@@ -118,7 +138,7 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="lg:hidden"
+                className="hover:bg-foreground/6 rounded-full lg:hidden"
                 aria-label="Open menu"
               >
                 <MenuIcon />
@@ -133,12 +153,12 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
               </DialogHeader>
               <Separator />
               <nav aria-label="Mobile" className="grid gap-1">
-                {navLinks.map((link) => (
+                {[...navLinks, addQuoteLink].map((link) => (
                   <Button
                     key={link.id}
                     asChild
                     variant="ghost"
-                    className="justify-between"
+                    className="justify-between px-3"
                     onClick={() => setMenuOpen(false)}
                   >
                     <a
