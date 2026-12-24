@@ -26,3 +26,6 @@ globalThis.ResizeObserver ??= class {
 Element.prototype.scrollIntoView ??= () => {};
 Element.prototype.hasPointerCapture ??= () => false;
 Element.prototype.releasePointerCapture ??= () => {};
+
+// jsdom has no graphics; the garden backdrop then keeps its plain CSS sky.
+HTMLCanvasElement.prototype.getContext = () => null;

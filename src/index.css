@@ -45,7 +45,8 @@
 
   /* Ambient page wash */
   --wash-1: oklch(0.93 0.045 355 / 0.55);
-  --wash-2: oklch(0.93 0.05 150 / 0.4);
+  --wash-2: oklch(0.94 0.08 90 / 0.6);
+  --sky: oklch(0.93 0.035 225);
 }
 
 .dark {
@@ -78,7 +79,8 @@
   --ring: oklch(0.7 0.168 6);
 
   --wash-1: oklch(0.45 0.11 350 / 0.3);
-  --wash-2: oklch(0.42 0.08 165 / 0.22);
+  --wash-2: oklch(0.5 0.06 250 / 0.3);
+  --sky: oklch(0.22 0.035 265);
 }
 
 @theme inline {
@@ -152,7 +154,7 @@
 }
 
 @layer utilities {
-  /* Ambient garden wash behind the page content. */
+  /* Plain sky, seen while the garden loads or if WebGL is missing. */
   .bg-garden {
     background-image:
       radial-gradient(
@@ -160,7 +162,8 @@
         var(--wash-1),
         transparent 60%
       ),
-      radial-gradient(50rem 35rem at 95% 5%, var(--wash-2), transparent 60%);
+      radial-gradient(50rem 35rem at 95% 5%, var(--wash-2), transparent 60%),
+      linear-gradient(var(--sky), var(--background) 70%);
   }
 
   .scrollbar-slim {

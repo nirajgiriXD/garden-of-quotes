@@ -18,6 +18,8 @@ Welcome to the `Garden of Quotes`, a serene space where wisdom, inspiration, and
 
 - **Keyboard First:** <kbd>Space</kbd> or <kbd>N</kbd> draws another quote, and every control is reachable by keyboard.
 
+- **Living Garden:** A 3D meadow sways in the wind behind each quote, parts around your pointer, and shifts its colours to match the quote's tags.
+
 - **Light & Dark:** The theme follows your system by default and can be pinned either way.
 
 - **Responsive Design:** A single layout that reads well from small phones through to large desktop displays.

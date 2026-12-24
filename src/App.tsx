@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { GardenBackdrop } from "@/components/garden-backdrop";
 import { QuoteCard } from "@/components/quote-card";
 import { QuoteCardSkeleton } from "@/components/quote-card-skeleton";
 import { SiteHeader } from "@/components/site-header";
@@ -77,10 +78,11 @@ const App = () => {
 
   return (
     <TooltipProvider>
-      <div className="bg-garden flex min-h-dvh flex-col">
+      <div className="bg-garden relative isolate flex min-h-dvh flex-col">
+        <GardenBackdrop tags={quote?.tags} />
         <SiteHeader quotes={quotes} onSelectQuote={setChosenQuote} />
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 pt-10 pb-28 sm:px-6 sm:pt-16">
           {status === "loading" && <QuoteCardSkeleton />}
 
           {status === "error" && (
