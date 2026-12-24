@@ -126,6 +126,22 @@ describe("App", () => {
     );
   });
 
+  it("lists quotes found by author, not only by their words", async () => {
+    const user = userEvent.setup();
+
+    renderApp();
+    await findQuoteText();
+    await user.keyboard("/");
+
+    const dialog = await screen.findByRole("dialog");
+
+    await user.type(within(dialog).getByRole("combobox"), "Ada");
+
+    expect(await within(dialog).findByRole("option")).toHaveTextContent(
+      quotes[1].quote,
+    );
+  });
+
   it("saves a favourite by id and forgets it again", async () => {
     vi.stubGlobal("fetch", mockFetchSuccess([quotes[1]]));
 
