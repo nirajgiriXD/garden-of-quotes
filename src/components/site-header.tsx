@@ -96,7 +96,7 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
             <SearchIcon className="size-4 shrink-0" />
             <span className="flex-1 text-left">Search quotes…</span>
             <kbd className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-sans text-[0.6875rem] font-medium">
-              ⌘K
+              /
             </kbd>
           </button>
 

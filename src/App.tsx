@@ -118,28 +118,14 @@ const App = () => {
           )}
 
           {status === "ready" && quote && hasMatches && (
-            <>
-              <QuoteCard
-                quote={quote}
-                tags={tags}
-                tagCounts={tagCounts}
-                selectedTag={selectedTag}
-                onTagChange={handleTagChange}
-                onNewQuote={showRandomQuote}
-              />
-
-              <p className="text-muted-foreground mt-6 hidden text-xs sm:block">
-                Press{" "}
-                <kbd className="bg-muted rounded px-1.5 py-0.5 font-sans font-medium">
-                  Space
-                </kbd>{" "}
-                for another quote, or{" "}
-                <kbd className="bg-muted rounded px-1.5 py-0.5 font-sans font-medium">
-                  /
-                </kbd>{" "}
-                to search.
-              </p>
-            </>
+            <QuoteCard
+              quote={quote}
+              tags={tags}
+              tagCounts={tagCounts}
+              selectedTag={selectedTag}
+              onTagChange={handleTagChange}
+              onNewQuote={showRandomQuote}
+            />
           )}
 
           {/* Announce quote changes to assistive technology. */}
