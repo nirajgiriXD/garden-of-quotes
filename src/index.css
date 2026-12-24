@@ -47,6 +47,7 @@
   --wash-1: oklch(0.93 0.045 355 / 0.55);
   --wash-2: oklch(0.94 0.08 90 / 0.6);
   --sky: oklch(0.93 0.035 225);
+  --glass-edge: oklch(1 0 0 / 0.65);
 }
 
 .dark {
@@ -81,6 +82,7 @@
   --wash-1: oklch(0.45 0.11 350 / 0.3);
   --wash-2: oklch(0.5 0.06 250 / 0.3);
   --sky: oklch(0.22 0.035 265);
+  --glass-edge: oklch(1 0 0 / 0.12);
 }
 
 @theme inline {
@@ -112,18 +114,27 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --animate-quote-in: quote-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-quote-in: quote-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
   @keyframes quote-in {
     from {
       opacity: 0;
+      filter: blur(6px);
       transform: translateY(0.5rem);
     }
     to {
       opacity: 1;
+      filter: blur(0);
       transform: translateY(0);
     }
   }
+}
+
+/* Registered as a colour so the browser can fade it between quotes. */
+@property --mood {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @layer base {
@@ -164,6 +175,30 @@
       ),
       radial-gradient(50rem 35rem at 95% 5%, var(--wash-2), transparent 60%),
       linear-gradient(var(--sky), var(--background) 70%);
+  }
+
+  /* Frosted glass that lets the garden glow through behind the text. */
+  .glass-panel {
+    background-color: color-mix(in oklab, var(--card) 80%, transparent);
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.75rem;
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 2px 6px rgb(0 0 0 / 0.06),
+      0 28px 64px -20px rgb(0 0 0 / 0.38);
+    backdrop-filter: blur(22px) saturate(1.5);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-panel {
+      background-color: var(--card);
+      backdrop-filter: none;
+    }
+  }
+
+  /* Matches the garden's own fade between moods. */
+  .mood-fade {
+    transition: --mood 0.5s ease-in-out;
   }
 
   .scrollbar-slim {

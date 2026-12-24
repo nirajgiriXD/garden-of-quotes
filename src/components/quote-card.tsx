@@ -1,16 +1,16 @@
 import { CheckIcon, CopyIcon, RefreshCwIcon, Share2Icon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { toast } from "sonner";
 
 import { TagFilter } from "@/components/tag-filter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { moodAccent } from "@/lib/garden/moods";
 import { authorLabel, tagLabels, toShareText } from "@/lib/quotes";
 import { cn } from "@/lib/utils";
 import type { Quote } from "@/types/quote";
@@ -79,78 +79,25 @@ export function QuoteCard({
   };
 
   return (
-    <article className="bg-card ring-border/60 relative w-full rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] ring-1 sm:p-9 lg:p-12">
-      {/* Tags */}
-      <div className="flex flex-wrap items-center gap-2">
-        {tagLabels(quote).map((tag) => (
-          <Badge key={tag} variant="accent" className="capitalize">
-            {tag}
-          </Badge>
-        ))}
-      </div>
-
-      {/* Quote — re-keyed so each new quote animates in. */}
-      <div
-        key={quote.quote}
-        className="animate-quote-in scrollbar-slim my-8 max-h-[45vh] overflow-y-auto sm:my-10"
-      >
-        <blockquote>
-          <p
-            className={cn(
-              "font-serif font-medium tracking-tight text-pretty",
-              quoteSizeClass(quote.quote.length),
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className="text-primary/40 mr-1 font-serif select-none"
+    <article
+      className="glass-panel mood-fade w-full p-6 sm:p-9 lg:p-11"
+      style={{ "--mood": moodAccent(quote.tags) } as CSSProperties}
+    >
+      {/* Tags, with copy and share on the right */}
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {tagLabels(quote).map((tag) => (
+            <Badge
+              key={tag}
+              variant="accent"
+              className="text-foreground bg-(--mood)/18 capitalize"
             >
-              &ldquo;
-            </span>
-            {quote.quote}
-            <span
-              aria-hidden="true"
-              className="text-primary/40 ml-0.5 font-serif select-none"
-            >
-              &rdquo;
-            </span>
-          </p>
-          <footer className="text-muted-foreground mt-6 flex items-center justify-end gap-3 text-sm">
-            <span className="bg-border h-px w-8" aria-hidden="true" />
-            <cite className="text-foreground/80 font-medium not-italic">
-              {authorLabel(quote)}
-            </cite>
-          </footer>
-        </blockquote>
-      </div>
+              {tag}
+            </Badge>
+          ))}
+        </div>
 
-      <Separator />
-
-      {/* Controls */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <TagFilter
-          tags={tags}
-          counts={tagCounts}
-          value={selectedTag}
-          onChange={onTagChange}
-        />
-
-        <Button
-          onClick={() => {
-            setSpinning(true);
-            onNewQuote();
-          }}
-          className="w-full sm:ml-auto sm:w-auto"
-          size="lg"
-        >
-          <RefreshCwIcon
-            className={cn(spinning && "animate-spin")}
-            aria-hidden="true"
-          />
-          New quote
-        </Button>
-
-        <div className="flex items-center justify-center gap-1 sm:justify-start">
+        <div className="-my-2.5 -mr-2.5 flex shrink-0 items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -183,6 +130,63 @@ export function QuoteCard({
             <TooltipContent>Share on X</TooltipContent>
           </Tooltip>
         </div>
+      </div>
+
+      {/* Quote — re-keyed so each new quote animates in. The minimum height
+          fits most quotes, so the controls stay put from one to the next. */}
+      <figure
+        key={quote.quote}
+        className="my-8 flex min-h-60 flex-col justify-center sm:my-9"
+      >
+        <span
+          aria-hidden="true"
+          className="animate-quote-in mb-3 -ml-1 h-9 font-serif text-8xl leading-none text-(--mood) select-none sm:h-11 sm:text-9xl"
+        >
+          &ldquo;
+        </span>
+
+        <blockquote className="animate-quote-in scrollbar-slim max-h-[45vh] overflow-y-auto pb-1.5 [animation-delay:60ms]">
+          <p
+            className={cn(
+              "font-serif font-medium tracking-tight text-balance",
+              quoteSizeClass(quote.quote.length),
+            )}
+          >
+            {quote.quote}
+          </p>
+        </blockquote>
+
+        <figcaption className="animate-quote-in mt-4 flex items-baseline gap-3 text-sm [animation-delay:140ms]">
+          <span className="h-0.5 w-8 shrink-0 -translate-y-1 rounded-full bg-(--mood)" aria-hidden="true" />
+          <cite className="text-foreground/80 font-medium not-italic">
+            {authorLabel(quote)}
+          </cite>
+        </figcaption>
+      </figure>
+
+      {/* Controls */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <TagFilter
+          tags={tags}
+          counts={tagCounts}
+          value={selectedTag}
+          onChange={onTagChange}
+        />
+
+        <Button
+          onClick={() => {
+            setSpinning(true);
+            onNewQuote();
+          }}
+          className="w-full sm:ml-auto sm:w-auto"
+          size="lg"
+        >
+          <RefreshCwIcon
+            className={cn(spinning && "animate-spin")}
+            aria-hidden="true"
+          />
+          New quote
+        </Button>
       </div>
     </article>
   );

@@ -142,6 +142,13 @@ export function toneForTags(tags: string[]): Tone {
   return moods.reduce((blend, mood, i) => lerpTone(blend, mood, 1 / (i + 1)));
 }
 
+/** A CSS accent in the garden's flower colour, legible on light and dark. */
+export function moodAccent(tags: string[]): string {
+  const [, a, b] = toneForTags(tags).petalB;
+
+  return `oklab(0.64 ${a.toFixed(3)} ${b.toFixed(3)})`;
+}
+
 const NIGHT: Partial<Record<ToneKey, [target: Lab, amount: number]>> = {
   skyTop: [hexToLab("#070b1c"), 0.84],
   skyLow: [hexToLab("#1a2440"), 0.74],

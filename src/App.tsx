@@ -82,7 +82,7 @@ const App = () => {
         <GardenBackdrop tags={quote?.tags} />
         <SiteHeader quotes={quotes} onSelectQuote={setChosenQuote} />
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 pt-10 pb-28 sm:px-6 sm:pt-16">
+        <main className="mx-auto flex w-full max-w-208 flex-1 flex-col items-center justify-center px-4 pt-10 pb-28 sm:px-6 sm:pt-16">
           {status === "loading" && <QuoteCardSkeleton />}
 
           {status === "error" && (

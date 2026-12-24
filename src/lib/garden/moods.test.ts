@@ -4,6 +4,7 @@ import {
   easeInOut,
   hexToLab,
   labToLinearRgb,
+  moodAccent,
   nightTone,
   toneForTags,
 } from "@/lib/garden/moods";
@@ -24,6 +25,13 @@ describe("toneForTags", () => {
     );
 
     expect(blend).toBeCloseTo(parts.reduce((a, b) => a + b) / 3);
+  });
+});
+
+describe("moodAccent", () => {
+  it("is a CSS colour that follows the tags", () => {
+    expect(moodAccent(["love"])).toMatch(/^oklab\(0\.64 -?[\d.]+ -?[\d.]+\)$/);
+    expect(moodAccent(["love"])).not.toBe(moodAccent(["business"]));
   });
 });
 
