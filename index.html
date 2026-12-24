@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#1c1b21" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Garden of Quotes" />
@@ -27,22 +27,25 @@
       // Apply the stored theme before first paint to avoid a flash of the
       // wrong colour scheme. Mirrors the logic in src/components/theme-provider.
       (() => {
-        try {
-          const stored = localStorage.getItem("garden-of-quotes.theme");
-          const dark =
-            stored === "dark" ||
-            ((stored === "system" || stored === null) &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
+        let stored = null;
 
-          document.documentElement.classList.toggle("dark", dark);
-          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        try {
+          stored = localStorage.getItem("garden-of-quotes.theme");
         } catch {
-          /* No stored preference available — fall back to the light theme. */
+          /* Storage is blocked — follow the system theme. */
         }
+
+        const dark =
+          stored === "dark" ||
+          (stored !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
       })();
     </script>
-    <script type="module" crossorigin src="/garden-of-quotes/assets/index-C_aSlhjk.js"></script>
-    <link rel="stylesheet" crossorigin href="/garden-of-quotes/assets/index-DbVJVoaT.css">
+    <script type="module" crossorigin src="/garden-of-quotes/assets/index-yuaGYFrl.js"></script>
+    <link rel="stylesheet" crossorigin href="/garden-of-quotes/assets/index-CF6e6ke2.css">
   </head>
   <body>
     <div id="root"></div>
