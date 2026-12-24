@@ -90,7 +90,7 @@ dependencies, which keeps them directly unit-testable.
   - `"quote"`: The text of the quote.
   - `"author"`: The author of the quote (an empty string shows as `Unknown`).
   - `"tags"`: An array of tags associated with the quote (an empty array shows as `general`).
-  - `"id"`: A unique UUID. Make one for a new quote with `node -p "crypto.randomUUID()"`, and never change it afterwards, because visitors' favourites are saved by it.
+  - `"id"`: A unique 8-character id. Make one for a new quote with `node -p "crypto.randomUUID().slice(0, 8)"`, and never change it afterwards, because visitors' favourites are saved by it.
 
 ## Format Example
 
@@ -114,3 +114,5 @@ Contributions are encouraged! Whether it's fixing a bug, enhancing features, or 
 ## License
 
 This project is licensed under the [CC0 1.0 Universal](https://creativecommons.org/).
+
+Around 4,000 of the quotes in `public/quotes.json` come from [Wikiquote](https://en.wikiquote.org/), whose text is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) rather than CC0. They were selected, lightly edited and tagged for this project.
