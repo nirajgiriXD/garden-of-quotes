@@ -3,12 +3,15 @@ import type { Quote } from "@/types/quote";
 /** The tag that means "don't filter at all". */
 export const ANY_TAG = "any";
 
+/** The copy of the collection that ships with the site. */
+export const BUNDLED_QUOTES = `${import.meta.env.BASE_URL}quotes.json`;
+
 /**
  * Quotes are served straight from the repository's `main` branch, except in
  * development, where the working copy shows edits before they are merged.
  */
 export const QUOTES_ENDPOINT = import.meta.env.DEV
-  ? `${import.meta.env.BASE_URL}quotes.json`
+  ? BUNDLED_QUOTES
   : "https://raw.githubusercontent.com/nirajgiriXD/garden-of-quotes/main/public/quotes.json";
 
 /** Shown when a quote carries no attribution. */
@@ -105,28 +108,59 @@ export function pickRandomQuote(
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
+/** Evens out case, accents and curly apostrophes, which few people type. */
+function searchable(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[‘’]/g, "'")
+    .toLowerCase();
+}
+
+const haystacks = new WeakMap<Quote, string>();
+
+function haystackFor(quote: Quote) {
+  let haystack = haystacks.get(quote);
+
+  if (haystack === undefined) {
+    haystack = searchable(
+      `${quote.quote} ${quote.author} ${quote.tags.join(" ")}`,
+    );
+    haystacks.set(quote, haystack);
+  }
+
+  return haystack;
+}
+
 /**
- * Case-insensitive search across quote text, author and tags, capped at
- * `limit` results so the palette stays responsive over the full collection.
+ * Searches quote text, author and tags for every word of the query, in any
+ * order. Exact phrases come first, and results are capped at `limit` so the
+ * palette stays responsive over the full collection.
  */
 export function searchQuotes(quotes: Quote[], query: string, limit = 10) {
-  const needle = query.trim().toLowerCase();
+  const words = searchable(query).split(/\s+/).filter(Boolean);
 
-  if (needle === "") return [];
+  if (words.length === 0) return [];
 
-  const results: Quote[] = [];
+  const phrase = words.join(" ");
+  const exact: Quote[] = [];
+  const loose: Quote[] = [];
 
   for (const quote of quotes) {
-    const haystack =
-      `${quote.quote} ${quote.author} ${quote.tags.join(" ")}`.toLowerCase();
+    const haystack = haystackFor(quote);
 
-    if (haystack.includes(needle)) {
-      results.push(quote);
-      if (results.length === limit) break;
+    if (haystack.includes(phrase)) {
+      exact.push(quote);
+      if (exact.length === limit) break;
+    } else if (
+      loose.length < limit &&
+      words.every((word) => haystack.includes(word))
+    ) {
+      loose.push(quote);
     }
   }
 
-  return results;
+  return [...exact, ...loose].slice(0, limit);
 }
 
 /** The author to display, falling back to `Unknown` for unattributed quotes. */
@@ -143,9 +177,10 @@ export function tagLabels(quote: Quote | undefined): string[] {
   return quote.tags;
 }
 
-/** Title-cases a tag for display without mutating the underlying value. */
+/** A tag's display name: title-cased, with `any` spelled out. */
 export function formatTag(tag: string): string {
   if (tag === "") return tag;
+  if (tag === ANY_TAG) return "All tags";
 
   return tag[0].toUpperCase() + tag.slice(1);
 }

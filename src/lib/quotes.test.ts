@@ -133,6 +133,23 @@ describe("searchQuotes", () => {
     expect(searchQuotes(quotes, "motivation")).toEqual([quotes[0], quotes[1]]);
   });
 
+  it("finds every word in any order, with exact phrases first", () => {
+    const [loose, exact] = ["Truth is rarely pure.", "The pure truth."].map(
+      (quote, i) => ({ quote, author: "Wilde", tags: [], id: `w${i}` }),
+    );
+
+    expect(searchQuotes([loose, exact], "pure truth")).toEqual([exact, loose]);
+    expect(searchQuotes([loose, exact], "wilde rarely")).toEqual([loose]);
+    expect(searchQuotes([loose, exact], "wilde absent")).toEqual([]);
+  });
+
+  it("ignores accents and curly apostrophes", () => {
+    const quote = { quote: "Don’t wait.", author: "Brontë", tags: [], id: "b1" };
+
+    expect(searchQuotes([quote], "don't")).toEqual([quote]);
+    expect(searchQuotes([quote], "bronte")).toEqual([quote]);
+  });
+
   it("returns nothing for a blank query", () => {
     expect(searchQuotes(quotes, "   ")).toEqual([]);
   });
@@ -165,6 +182,7 @@ describe("display helpers", () => {
   it("title-cases tags for display", () => {
     expect(formatTag("wisdom")).toBe("Wisdom");
     expect(formatTag("")).toBe("");
+    expect(formatTag(ANY_TAG)).toBe("All tags");
   });
 
   it("renders shareable text", () => {

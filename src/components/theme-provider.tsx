@@ -7,6 +7,12 @@ import {
   type Theme,
 } from "@/lib/theme";
 
+/** Matches the `theme-color` tags in index.html. */
+const THEME_COLORS: Record<ResolvedTheme, string> = {
+  light: "#f8f7f4",
+  dark: "#1c1b21",
+};
+
 function readStoredTheme(): Theme {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -46,6 +52,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     root.classList.toggle("dark", resolvedTheme === "dark");
     root.style.colorScheme = resolvedTheme;
+
+    // The browser's own bars follow a pinned theme too, not just the system's.
+    for (const meta of document.querySelectorAll<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    )) {
+      meta.content = THEME_COLORS[resolvedTheme];
+    }
   }, [resolvedTheme]);
 
   const setTheme = useCallback((next: Theme) => {

@@ -15,7 +15,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { ANY_TAG, formatTag } from "@/lib/quotes";
+import { formatTag } from "@/lib/quotes";
 import { cn } from "@/lib/utils";
 
 type TagFilterProps = {
@@ -48,15 +48,17 @@ export function TagFilter({
         >
           <span className="flex min-w-0 items-center gap-2">
             <TagIcon className="text-muted-foreground" />
-            <span className="truncate">
-              {value === ANY_TAG ? "All tags" : formatTag(value)}
-            </span>
+            <span className="truncate">{formatTag(value)}</span>
           </span>
           <ChevronsUpDownIcon className="text-muted-foreground size-4" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-56 p-0">
-        <Command>
+      <PopoverContent
+        align="start"
+        aria-label="Filter by tag"
+        className="w-(--radix-popover-trigger-width) min-w-56 p-0"
+      >
+        <Command className="max-h-(--radix-popover-content-available-height)">
           <CommandInput placeholder="Find a tag…" />
           <CommandList>
             <CommandEmpty>No matching tag</CommandEmpty>
@@ -64,7 +66,7 @@ export function TagFilter({
               {tags.map((tag) => (
                 <CommandItem
                   key={tag}
-                  value={tag}
+                  value={formatTag(tag)}
                   onSelect={() => {
                     onChange(tag);
                     setOpen(false);
@@ -78,7 +80,7 @@ export function TagFilter({
                         value === tag ? "opacity-100" : "opacity-0",
                       )}
                     />
-                    {tag === ANY_TAG ? "All tags" : formatTag(tag)}
+                    {formatTag(tag)}
                   </span>
                   <span className="text-muted-foreground text-xs tabular-nums">
                     {counts.get(tag) ?? 0}

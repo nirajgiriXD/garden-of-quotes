@@ -30,7 +30,7 @@ export function QuoteSearch({
 }: QuoteSearchProps) {
   const [query, setQuery] = useState("");
 
-  // Filtered by hand so the result count stays capped over the full collection.
+  // Filtered here, not by cmdk, which would drop matches on author or tag.
   const results = useMemo(
     () => searchQuotes(quotes, query, MAX_SUGGESTIONS),
     [quotes, query],
@@ -49,6 +49,7 @@ export function QuoteSearch({
       title="Search quotes"
       description="Find a quote by its words, author or tag."
       className="top-[12vh] translate-y-0"
+      shouldFilter={false}
     >
       <CommandInput
         value={query}
@@ -64,12 +65,16 @@ export function QuoteSearch({
 
         {results.length > 0 && (
           <CommandGroup
-            heading={`${results.length} of ${quotes.length} quotes`}
+            heading={
+              results.length === MAX_SUGGESTIONS
+                ? `First ${MAX_SUGGESTIONS} matches`
+                : `${results.length} ${results.length === 1 ? "match" : "matches"}`
+            }
           >
-            {results.map((quote, index) => (
+            {results.map((quote) => (
               <CommandItem
-                key={`${quote.quote}-${index}`}
-                value={`${index}-${quote.quote}`}
+                key={quote.id}
+                value={quote.id}
                 onSelect={() => handleSelect(quote)}
                 className="group"
               >

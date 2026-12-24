@@ -101,7 +101,7 @@ dependencies, which keeps them directly unit-testable.
       "quote": "Your quote text here.",
       "author": "Author Name",
       "tags": ["inspiration", "motivation", "wisdom", "love", "leadership"],
-      "id": "3f2b8c1e-5d47-4a90-9e61-7c0d2ab4f853"
+      "id": "3f2b8c1e"
     }
   ]
 }

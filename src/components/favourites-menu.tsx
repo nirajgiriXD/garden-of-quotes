@@ -30,7 +30,7 @@ export function FavouritesMenu({
         <Button
           variant="outline"
           className="font-normal"
-          aria-label={`Favourite quotes, ${favourites.length} saved`}
+          aria-label={`Favourites, ${favourites.length} saved`}
         >
           <HeartIcon className="text-muted-foreground" />
           <span className="hidden sm:inline">Favourites</span>
@@ -42,9 +42,9 @@ export function FavouritesMenu({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        align="end"
-        aria-label="Favourite quotes"
-        className="w-84 max-w-[calc(100vw-2rem)]"
+        aria-label="Favourites"
+        // On phones, fill the screen less the collision padding, so it sits centred.
+        className="w-[calc(100vw-2rem)] sm:w-84"
       >
         {favourites.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-6 py-8 text-center">
@@ -55,7 +55,7 @@ export function FavouritesMenu({
             </p>
           </div>
         ) : (
-          <ul className="scrollbar-slim max-h-80 overflow-y-auto">
+          <ul className="scrollbar-slim max-h-[min(20rem,calc(var(--radix-popover-content-available-height)-0.625rem))] overflow-y-auto">
             {favourites.map((quote) => (
               <li key={quote.id} className="flex items-center gap-1">
                 <button

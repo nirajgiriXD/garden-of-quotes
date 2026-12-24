@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function QuoteCardSkeleton() {
   return (
     <div
-      className="glass-panel w-full p-6 sm:p-9 lg:p-11"
+      className="glass-panel w-full p-3.5 sm:p-9 lg:p-11"
       aria-hidden="true"
     >
       <div className="flex items-start justify-between gap-4">
@@ -11,10 +11,10 @@ export function QuoteCardSkeleton() {
           <Skeleton className="h-5 w-20 rounded-full" />
           <Skeleton className="h-5 w-16 rounded-full" />
         </div>
-        <div className="-my-2.5 -mr-2.5 flex shrink-0 gap-1">
-          <Skeleton className="size-10 rounded-md" />
-          <Skeleton className="size-10 rounded-md" />
-          <Skeleton className="size-10 rounded-md" />
+        <div className="-my-2.5 -mr-2 flex shrink-0 gap-1 sm:-mr-2.5 sm:gap-1.5">
+          <Skeleton className="h-10 w-8 rounded-md sm:w-9" />
+          <Skeleton className="h-10 w-8 rounded-md sm:w-9" />
+          <Skeleton className="h-10 w-8 rounded-md sm:w-9" />
         </div>
       </div>
 

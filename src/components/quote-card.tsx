@@ -54,16 +54,18 @@ export function QuoteCard({
   onSelectQuote,
 }: QuoteCardProps) {
   const isFavourite = favourites.includes(quote);
-  const [copied, setCopied] = useState(false);
+  // Remembers which quote was copied, so the tick never carries to the next.
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copied = copiedId === quote.id;
   const [spinning, setSpinning] = useState(false);
 
   useEffect(() => {
-    if (!copied) return;
+    if (copiedId === null) return;
 
-    const timer = window.setTimeout(() => setCopied(false), 2000);
+    const timer = window.setTimeout(() => setCopiedId(null), 2000);
 
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [copiedId]);
 
   useEffect(() => {
     if (!spinning) return;
@@ -76,7 +78,7 @@ export function QuoteCard({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(toShareText(quote));
-      setCopied(true);
+      setCopiedId(quote.id);
       toast.success("Quote copied to clipboard");
     } catch {
       toast.error("Couldn't copy the quote", {
@@ -94,29 +96,32 @@ export function QuoteCard({
 
   return (
     <article
-      className="glass-panel mood-fade w-full p-6 sm:p-9 lg:p-11"
+      className="glass-panel mood-fade w-full p-3.5 sm:p-9 lg:p-11"
       style={{ "--mood": moodAccent(quote.tags) } as CSSProperties}
     >
-      {/* Tags, with copy, favourite and share on the right */}
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Tags, with copy, favourite and share on the right, spaced like the
+          header icons. On phones the card's padding also lines them up with
+          those, and the row is packed tight, so any two tags fit in it. */}
+      <div className="flex items-start justify-between gap-1 min-[22rem]:gap-2 sm:gap-4">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-2">
           {tagLabels(quote).map((tag) => (
             <Badge
               key={tag}
               variant="accent"
-              className="text-foreground bg-(--mood)/18 capitalize"
+              className="text-foreground bg-(--mood)/18 px-2 capitalize max-[22rem]:text-[0.6875rem] sm:px-2.5"
             >
               {tag}
             </Badge>
           ))}
         </div>
 
-        <div className="-my-2.5 -mr-2.5 flex shrink-0 items-center gap-1">
+        <div className="-my-2.5 -mr-2 flex shrink-0 items-center gap-1 sm:-mr-2.5 sm:gap-1.5">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
+                className="w-8 sm:w-9"
                 onClick={handleCopy}
                 aria-label="Copy quote"
               >
@@ -135,6 +140,7 @@ export function QuoteCard({
               <Button
                 variant="ghost"
                 size="icon"
+                className="w-8 sm:w-9"
                 onClick={() => onToggleFavourite(quote)}
                 aria-label="Favourite quote"
                 aria-pressed={isFavourite}
@@ -157,6 +163,7 @@ export function QuoteCard({
               <Button
                 variant="ghost"
                 size="icon"
+                className="w-8 sm:w-9"
                 onClick={handleShare}
                 aria-label="Share quote"
               >
@@ -184,7 +191,7 @@ export function QuoteCard({
         <blockquote className="animate-quote-in scrollbar-slim max-h-[45vh] overflow-y-auto pb-1.5 [animation-delay:60ms]">
           <p
             className={cn(
-              "font-serif font-medium tracking-tight text-balance",
+              "font-serif font-medium tracking-tight text-balance wrap-break-word",
               quoteSizeClass(quote.quote.length),
             )}
           >
