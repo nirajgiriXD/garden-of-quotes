@@ -18,6 +18,8 @@ Welcome to the `Garden of Quotes`, a serene space where wisdom, inspiration, and
 
 - **Keyboard First:** <kbd>Space</kbd> or <kbd>N</kbd> draws another quote, and every control is reachable by keyboard.
 
+- **Favourites:** Press the heart to keep a quote, and find it again in the favourites list. They are saved in your browser only.
+
 - **Living Garden:** A 3D meadow sways in the wind behind each quote, parts around your pointer, and shifts its colours to match the quote's tags.
 
 - **Light & Dark:** The theme follows your system by default and can be pinned either way.

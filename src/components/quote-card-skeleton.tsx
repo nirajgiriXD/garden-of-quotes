@@ -14,6 +14,7 @@ export function QuoteCardSkeleton() {
         <div className="-my-2.5 -mr-2.5 flex shrink-0 gap-1">
           <Skeleton className="size-10 rounded-md" />
           <Skeleton className="size-10 rounded-md" />
+          <Skeleton className="size-10 rounded-md" />
         </div>
       </div>
 
@@ -25,7 +26,10 @@ export function QuoteCardSkeleton() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Skeleton className="h-10 w-full sm:w-52" />
+        <div className="flex gap-2">
+          <Skeleton className="h-10 flex-1 sm:w-40 sm:flex-none" />
+          <Skeleton className="h-10 w-12 sm:w-32" />
+        </div>
         <Skeleton className="h-11 w-full sm:ml-auto sm:w-36" />
       </div>
     </div>

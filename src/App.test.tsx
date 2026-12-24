@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "@/App";
 import { ThemeProvider } from "@/components/theme-provider";
+import { FAVOURITES_STORAGE_KEY } from "@/lib/favourites";
 import { QUOTES_ENDPOINT } from "@/lib/quotes";
 import type { Quote } from "@/types/quote";
 
@@ -36,6 +37,7 @@ async function findQuoteText() {
 }
 
 beforeEach(() => {
+  window.localStorage.clear();
   vi.stubGlobal("fetch", mockFetchSuccess());
 });
 
@@ -122,6 +124,57 @@ describe("App", () => {
     await waitFor(async () =>
       expect(await findQuoteText()).toContain(quotes[1].quote),
     );
+  });
+
+  it("saves a favourite by id and forgets it again", async () => {
+    vi.stubGlobal("fetch", mockFetchSuccess([quotes[1]]));
+
+    const user = userEvent.setup();
+    const saved = () => window.localStorage.getItem(FAVOURITES_STORAGE_KEY);
+
+    renderApp();
+    await findQuoteText();
+
+    const heart = screen.getByRole("button", { name: "Favourite quote" });
+
+    await user.click(heart);
+    expect(heart).toHaveAttribute("aria-pressed", "true");
+    expect(saved()).toBe('["q12"]');
+
+    await user.click(heart);
+    expect(heart).toHaveAttribute("aria-pressed", "false");
+    expect(saved()).toBe("[]");
+  });
+
+  it("lists saved favourites, skipping missing quotes, and shows the chosen one", async () => {
+    window.localStorage.setItem(FAVOURITES_STORAGE_KEY, '["q12", "gone", "q13"]');
+
+    const user = userEvent.setup();
+
+    renderApp();
+    await findQuoteText();
+    await user.click(
+      screen.getByRole("button", { name: "Favourite quotes, 2 saved" }),
+    );
+
+    const menu = await screen.findByRole("dialog");
+
+    await user.click(
+      within(menu).getByRole("button", { name: /^small steps/i }),
+    );
+
+    expect(await findQuoteText()).toContain(quotes[2].quote);
+  });
+
+  it("survives unreadable saved favourites", async () => {
+    window.localStorage.setItem(FAVOURITES_STORAGE_KEY, "{oops");
+
+    renderApp();
+    await findQuoteText();
+
+    expect(
+      screen.getByRole("button", { name: "Favourite quotes, 0 saved" }),
+    ).toBeInTheDocument();
   });
 
   it("reports a failed load and recovers on retry", async () => {

@@ -6,6 +6,7 @@ import { QuoteCardSkeleton } from "@/components/quote-card-skeleton";
 import { SiteHeader } from "@/components/site-header";
 import { StatusPanel } from "@/components/status-panel";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useFavourites } from "@/hooks/use-favourites";
 import { useQuotes } from "@/hooks/use-quotes";
 import {
   ANY_TAG,
@@ -18,6 +19,7 @@ import type { Quote } from "@/types/quote";
 
 const App = () => {
   const { quotes, tags, tagCounts, status, error, reload } = useQuotes();
+  const { ids: favouriteIds, toggle: toggleFavourite } = useFavourites();
 
   const [chosenQuote, setChosenQuote] = useState<Quote | undefined>(undefined);
   const [selectedTag, setSelectedTag] = useState<string>(ANY_TAG);
@@ -70,6 +72,13 @@ const App = () => {
 
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [showRandomQuote]);
+
+  // Ids whose quote has since left the collection are quietly skipped.
+  const favourites = useMemo(
+    () =>
+      favouriteIds.flatMap((id) => quotes.find((item) => item.id === id) ?? []),
+    [favouriteIds, quotes],
+  );
 
   const hasMatches = useMemo(
     () => quotesForTag(quotes, selectedTag).length > 0,
@@ -127,6 +136,9 @@ const App = () => {
               selectedTag={selectedTag}
               onTagChange={handleTagChange}
               onNewQuote={showRandomQuote}
+              favourites={favourites}
+              onToggleFavourite={(item) => toggleFavourite(item.id)}
+              onSelectQuote={setChosenQuote}
             />
           )}
 

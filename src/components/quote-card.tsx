@@ -1,7 +1,14 @@
-import { CheckIcon, CopyIcon, RefreshCwIcon, Share2Icon } from "lucide-react";
+import {
+  CheckIcon,
+  CopyIcon,
+  HeartIcon,
+  RefreshCwIcon,
+  Share2Icon,
+} from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { toast } from "sonner";
 
+import { FavouritesMenu } from "@/components/favourites-menu";
 import { TagFilter } from "@/components/tag-filter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +29,9 @@ type QuoteCardProps = {
   selectedTag: string;
   onTagChange: (tag: string) => void;
   onNewQuote: () => void;
+  favourites: Quote[];
+  onToggleFavourite: (quote: Quote) => void;
+  onSelectQuote: (quote: Quote) => void;
 };
 
 /** Long quotes step down a size so they stay inside the card comfortably. */
@@ -39,7 +49,11 @@ export function QuoteCard({
   selectedTag,
   onTagChange,
   onNewQuote,
+  favourites,
+  onToggleFavourite,
+  onSelectQuote,
 }: QuoteCardProps) {
+  const isFavourite = favourites.includes(quote);
   const [copied, setCopied] = useState(false);
   const [spinning, setSpinning] = useState(false);
 
@@ -83,7 +97,7 @@ export function QuoteCard({
       className="glass-panel mood-fade w-full p-6 sm:p-9 lg:p-11"
       style={{ "--mood": moodAccent(quote.tags) } as CSSProperties}
     >
-      {/* Tags, with copy and share on the right */}
+      {/* Tags, with copy, favourite and share on the right */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {tagLabels(quote).map((tag) => (
@@ -121,6 +135,28 @@ export function QuoteCard({
               <Button
                 variant="ghost"
                 size="icon"
+                onClick={() => onToggleFavourite(quote)}
+                aria-label="Favourite quote"
+                aria-pressed={isFavourite}
+              >
+                <HeartIcon
+                  className={cn(
+                    "transition-[scale,fill,color] duration-200",
+                    isFavourite && "text-primary scale-110 fill-current",
+                  )}
+                />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              {isFavourite ? "Remove from favourites" : "Add to favourites"}
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={handleShare}
                 aria-label="Share quote"
               >
@@ -135,7 +171,7 @@ export function QuoteCard({
       {/* Quote — re-keyed so each new quote animates in. The minimum height
           fits most quotes, so the controls stay put from one to the next. */}
       <figure
-        key={quote.quote}
+        key={quote.id}
         className="my-8 flex min-h-60 flex-col justify-center sm:my-9"
       >
         <span
@@ -166,12 +202,19 @@ export function QuoteCard({
 
       {/* Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <TagFilter
-          tags={tags}
-          counts={tagCounts}
-          value={selectedTag}
-          onChange={onTagChange}
-        />
+        <div className="flex gap-2">
+          <TagFilter
+            tags={tags}
+            counts={tagCounts}
+            value={selectedTag}
+            onChange={onTagChange}
+          />
+          <FavouritesMenu
+            favourites={favourites}
+            onSelect={onSelectQuote}
+            onRemove={onToggleFavourite}
+          />
+        </div>
 
         <Button
           onClick={() => {
