@@ -16,18 +16,27 @@ import {
 import type { Quote } from "@/types/quote";
 
 const quotes: Quote[] = [
-  { quote: "I am always the exception.", author: "", tags: ["motivation"] },
+  { quote: "I am always the exception.", author: "", tags: ["motivation"], id: "q1" },
   {
     quote: "What poisons them only strengthens you.",
     author: "Ada",
     tags: ["motivation", "wisdom"],
+    id: "q2",
   },
-  { quote: "Stay curious.", author: "Bo", tags: [] },
+  { quote: "Stay curious.", author: "Bo", tags: [], id: "q3" },
 ];
 
 describe("parseQuotesPayload", () => {
   it("returns the quotes from a well-formed payload", () => {
     expect(parseQuotesPayload({ data: quotes })).toEqual(quotes);
+  });
+
+  it("uses the text as the id when a cached file has none", () => {
+    const data = quotes.map(({ quote, author, tags }) => ({ quote, author, tags }));
+
+    expect(parseQuotesPayload({ data })).toEqual(
+      quotes.map((quote) => ({ ...quote, id: quote.quote })),
+    );
   });
 
   it("drops entries that do not match the documented shape", () => {
@@ -133,6 +142,7 @@ describe("searchQuotes", () => {
       quote: `curious thought ${index}`,
       author: "",
       tags: [],
+      id: `q${index}`,
     }));
 
     expect(searchQuotes(many, "curious")).toHaveLength(10);

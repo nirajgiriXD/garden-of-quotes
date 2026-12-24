@@ -84,10 +84,11 @@ dependencies, which keeps them directly unit-testable.
 ## Data Format
 
 - The quotes data is stored in `public/quotes.json`.
-- Each data entry consists of three key-value pairs:
+- Each data entry consists of four key-value pairs:
   - `"quote"`: The text of the quote.
   - `"author"`: The author of the quote (an empty string shows as `Unknown`).
   - `"tags"`: An array of tags associated with the quote (an empty array shows as `general`).
+  - `"id"`: A unique UUID. Make one for a new quote with `node -p "crypto.randomUUID()"`, and never change it afterwards, because visitors' favourites are saved by it.
 
 ## Format Example
 
@@ -97,7 +98,8 @@ dependencies, which keeps them directly unit-testable.
     {
       "quote": "Your quote text here.",
       "author": "Author Name",
-      "tags": ["inspiration", "motivation", "wisdom", "love", "leadership"]
+      "tags": ["inspiration", "motivation", "wisdom", "love", "leadership"],
+      "id": "3f2b8c1e-5d47-4a90-9e61-7c0d2ab4f853"
     }
   ]
 }

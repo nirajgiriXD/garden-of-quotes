@@ -16,9 +16,9 @@ function renderApp() {
 }
 
 const quotes: Quote[] = [
-  { quote: "I am always the exception.", author: "", tags: ["motivation"] },
-  { quote: "Stay curious about everything.", author: "Ada", tags: ["wisdom"] },
-  { quote: "Small steps still move you.", author: "Bo", tags: ["motivation"] },
+  { quote: "I am always the exception.", author: "", tags: ["motivation"], id: "q11" },
+  { quote: "Stay curious about everything.", author: "Ada", tags: ["wisdom"], id: "q12" },
+  { quote: "Small steps still move you.", author: "Bo", tags: ["motivation"], id: "q13" },
 ];
 
 function mockFetchSuccess(data: Quote[] = quotes) {
@@ -68,7 +68,7 @@ describe("App", () => {
   it("shows general for a quote without tags", async () => {
     vi.stubGlobal(
       "fetch",
-      mockFetchSuccess([{ quote: "Untagged.", author: "Cy", tags: [] }]),
+      mockFetchSuccess([{ quote: "Untagged.", author: "Cy", tags: [], id: "q14" }]),
     );
 
     renderApp();
