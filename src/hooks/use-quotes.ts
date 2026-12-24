@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
+  BUNDLED_QUOTES,
   collectTags,
   countByTag,
   parseQuotesPayload,
@@ -18,6 +19,16 @@ export type UseQuotesResult = {
   error: string | null;
   reload: () => void;
 };
+
+async function loadQuotes(url: string, signal: AbortSignal) {
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
+
+  return parseQuotesPayload(await response.json());
+}
 
 /**
  * Loads the quote collection and derives the tag index from it. Exposes an
@@ -40,13 +51,18 @@ export function useQuotes(endpoint: string = QUOTES_ENDPOINT): UseQuotesResult {
       setError(null);
 
       try {
-        const response = await fetch(endpoint, { signal: controller.signal });
+        const loaded = await loadQuotes(endpoint, controller.signal).catch(
+          (cause: unknown) => {
+            if (controller.signal.aborted || endpoint === BUNDLED_QUOTES) {
+              throw cause;
+            }
 
-        if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
-        }
+            // The published copy is out of reach; the bundled one may be older.
+            return loadQuotes(BUNDLED_QUOTES, controller.signal);
+          },
+        );
 
-        setQuotes(parseQuotesPayload(await response.json()));
+        setQuotes(loaded);
         setStatus("ready");
       } catch (cause) {
         if (controller.signal.aborted) return;

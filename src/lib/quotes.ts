@@ -3,12 +3,15 @@ import type { Quote } from "@/types/quote";
 /** The tag that means "don't filter at all". */
 export const ANY_TAG = "any";
 
+/** The copy of the collection that ships with the site. */
+export const BUNDLED_QUOTES = `${import.meta.env.BASE_URL}quotes.json`;
+
 /**
  * Quotes are served straight from the repository's `main` branch, except in
  * development, where the working copy shows edits before they are merged.
  */
 export const QUOTES_ENDPOINT = import.meta.env.DEV
-  ? `${import.meta.env.BASE_URL}quotes.json`
+  ? BUNDLED_QUOTES
   : "https://raw.githubusercontent.com/nirajgiriXD/garden-of-quotes/main/public/quotes.json";
 
 /** Shown when a quote carries no attribution. */
