@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { QuoteCard } from "@/components/quote-card";
 import { QuoteCardSkeleton } from "@/components/quote-card-skeleton";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatusPanel } from "@/components/status-panel";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -148,8 +147,6 @@ const App = () => {
             {quote ? `${quote.quote} — ${authorLabel(quote)}` : ""}
           </p>
         </main>
-
-        <SiteFooter quoteCount={quotes.length} />
       </div>
     </TooltipProvider>
   );

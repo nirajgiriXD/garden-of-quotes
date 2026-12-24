@@ -34,5 +34,3 @@ export const navLinks: NavLink[] = [
     external: true,
   },
 ];
-
-export const repositoryUrl = "https://github.com/nirajgiriXD/garden-of-quotes";
