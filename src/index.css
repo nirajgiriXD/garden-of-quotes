@@ -13,7 +13,9 @@
  * sparingly for botanical accents.
  * ---------------------------------------------------------------------- */
 :root {
-  --radius: 0.875rem;
+  /* Corners grow with the screen, in step with the padding: see below. */
+  --radius: 0.625rem;
+  --panel-radius: 1.5rem;
 
   --background: oklch(0.985 0.006 90);
   --foreground: oklch(0.24 0.014 60);
@@ -48,6 +50,22 @@
   --wash-2: oklch(0.94 0.08 90 / 0.6);
   --sky: oklch(0.93 0.035 225);
   --glass-edge: oklch(1 0 0 / 0.65);
+}
+
+/* On phones the panel's corner is its padding plus a button's corner, so the
+ * two curves run parallel. It never drops below half the header's height, which
+ * keeps the header a pill. */
+@media (width >= 40rem) {
+  :root {
+    --radius: 0.875rem;
+    --panel-radius: 1.75rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --panel-radius: 2rem;
+  }
 }
 
 .dark {
@@ -181,7 +199,7 @@
   .glass-panel {
     background-color: color-mix(in oklab, var(--card) 80%, transparent);
     border: 1px solid var(--glass-edge);
-    border-radius: 1.75rem;
+    border-radius: var(--panel-radius);
     box-shadow:
       inset 0 1px 0 var(--glass-edge),
       0 2px 6px rgb(0 0 0 / 0.06),

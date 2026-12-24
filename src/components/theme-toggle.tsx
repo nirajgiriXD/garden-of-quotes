@@ -26,7 +26,7 @@ export function ThemeToggle() {
         <Button
           variant="ghost"
           size="icon-sm"
-          className="hover:bg-foreground/6 rounded-full"
+          className="hover:bg-foreground/6 rounded-full max-sm:w-8"
           aria-label="Change theme"
         >
           <SunIcon className="scale-100 rotate-0 transition-transform duration-300 dark:scale-0 dark:-rotate-90" />

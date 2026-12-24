@@ -56,14 +56,14 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
   return (
     <header className="pointer-events-none sticky top-0 z-40 w-full px-4 pt-3 sm:px-6 sm:pt-4">
       {/* A floating pill in the same frosted glass as the quote card. */}
-      <div className="glass-panel pointer-events-auto mx-auto flex h-14 w-full max-w-5xl items-center gap-2 pr-2.5 pl-3">
+      <div className="glass-panel pointer-events-auto mx-auto flex h-12 w-full max-w-5xl items-center gap-1 pr-1.5 pl-2 sm:h-14 sm:gap-2 sm:pr-2.5 sm:pl-3">
         <a
           href={homeUrl}
-          className="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
+          className="group flex min-w-0 items-center gap-2 rounded-full sm:gap-2.5 sm:pr-2"
           aria-label="Garden of Quotes, home"
         >
           <BrandMark className="shrink-0 transition-transform duration-500 ease-out group-hover:rotate-12" />
-          <span className="truncate font-serif text-base font-semibold tracking-tight sm:text-lg">
+          <span className="truncate font-serif text-base font-semibold tracking-tight max-[22rem]:text-sm max-[19rem]:leading-tight max-[19rem]:whitespace-normal sm:text-lg">
             Garden of Quotes
           </span>
         </a>
@@ -107,7 +107,7 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="hover:bg-foreground/6 rounded-full md:hidden"
+            className="hover:bg-foreground/6 rounded-full max-sm:w-8 md:hidden"
             onClick={() => setSearchOpen(true)}
             aria-label="Search quotes"
           >
@@ -140,13 +140,13 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="hover:bg-foreground/6 rounded-full lg:hidden"
+                className="hover:bg-foreground/6 rounded-full max-sm:w-8 lg:hidden"
                 aria-label="Open menu"
               >
                 <MenuIcon />
               </Button>
             </DialogTrigger>
-            <DialogContent className="top-20 max-w-sm translate-y-0 gap-2">
+            <DialogContent className="top-20 max-h-[calc(100dvh-6rem)] max-w-sm translate-y-0 gap-2 overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="font-serif text-base">Menu</DialogTitle>
                 <DialogDescription className="sr-only">
