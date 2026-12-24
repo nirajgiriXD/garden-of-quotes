@@ -54,16 +54,18 @@ export function QuoteCard({
   onSelectQuote,
 }: QuoteCardProps) {
   const isFavourite = favourites.includes(quote);
-  const [copied, setCopied] = useState(false);
+  // Remembers which quote was copied, so the tick never carries to the next.
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copied = copiedId === quote.id;
   const [spinning, setSpinning] = useState(false);
 
   useEffect(() => {
-    if (!copied) return;
+    if (copiedId === null) return;
 
-    const timer = window.setTimeout(() => setCopied(false), 2000);
+    const timer = window.setTimeout(() => setCopiedId(null), 2000);
 
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [copiedId]);
 
   useEffect(() => {
     if (!spinning) return;
@@ -76,7 +78,7 @@ export function QuoteCard({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(toShareText(quote));
-      setCopied(true);
+      setCopiedId(quote.id);
       toast.success("Quote copied to clipboard");
     } catch {
       toast.error("Couldn't copy the quote", {

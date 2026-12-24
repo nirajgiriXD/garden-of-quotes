@@ -36,13 +36,15 @@ export function SiteHeader({ quotes, onSelectQuote }: SiteHeaderProps) {
         target instanceof HTMLTextAreaElement ||
         target?.isContentEditable === true;
 
+      // Browsers send keydown events without a key when they autofill a field.
       const isShortcut =
-        (event.key === "k" && (event.metaKey || event.ctrlKey)) ||
+        (event.key?.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) ||
         (event.key === "/" && !isTyping);
 
       if (!isShortcut) return;
 
       event.preventDefault();
+      setMenuOpen(false);
       setSearchOpen((open) => !open);
     };
 

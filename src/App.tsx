@@ -42,11 +42,13 @@ const App = () => {
       setSelectedTag(tag);
 
       // Move straight to a quote that matches the new filter.
-      const next = pickRandomQuote(quotes, tag);
+      setChosenQuote((current) => {
+        const previous = current ?? openingQuote;
 
-      if (next) setChosenQuote(next);
+        return pickRandomQuote(quotes, tag, previous) ?? previous;
+      });
     },
-    [quotes],
+    [openingQuote, quotes],
   );
 
   // Space or N fetches another quote, mirroring the primary button. Only fires
@@ -62,9 +64,10 @@ const App = () => {
         return;
       }
 
-      if (event.key === "n" || event.key === " ") {
+      if (event.key?.toLowerCase() === "n" || event.key === " ") {
         event.preventDefault();
-        showRandomQuote();
+        // Holding the key down would otherwise race through the collection.
+        if (!event.repeat) showRandomQuote();
       }
     };
 
