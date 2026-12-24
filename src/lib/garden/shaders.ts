@@ -84,9 +84,9 @@ vec4 project(vec3 p) {
     p.z);
 }
 
-/** Gusts swell and fade slowly; a delay makes a plant answer them late. */
-float gustAt(vec2 root, float delay) {
-  float g = noise(root * 0.42 - (uTime - delay) * vec2(0.36, 0.07));
+/** Gusts swell and fade slowly, reaching grass and flowers together. */
+float gustAt(vec2 root) {
+  float g = noise(root * 0.42 - uTime * vec2(0.36, 0.07));
   return smoothstep(0.12, 0.95, g) * uWind;
 }
 
@@ -213,9 +213,12 @@ void main() {
   vec2 root = vec2(aPlace.x * (z * uAspect / FOCAL * 1.12 + 0.2), z);
   float clump = noise(root * 0.9 + 20.0);
   float height = (0.26 + 0.30 * aPlace.z) * (0.62 + 0.75 * clump);
-  float gust = gustAt(root, 0.0);
+  float gust = gustAt(root);
   vec2 lean = vec2(cos(aLook.x), sin(aLook.x)) * (0.12 + 0.95 * aLook.y * aLook.y);
-  vec2 bend = lean + bendAt(root, height, aPlace.w, gust);
+  // Blades near the lens cover more of the screen for the same bend, so they
+  // give less, which keeps the grass in step with the flowers.
+  float give = mix(0.5, 0.75, smoothstep(1.2, 3.2, z));
+  vec2 bend = lean + bendAt(root, height, aPlace.w, gust) * give;
   float s = aBlade.y;
   vec3 p = alongStem(root, height, bend, s);
   // Tips keep curling, so blades arc rather than tilt.
@@ -252,7 +255,7 @@ void main() {
 
   // Sunlight glowing through the blade from behind.
   color += color * uSun * s * s * (0.35 + 1.9 * vLight.x);
-  color += uSun * uGrassTip * vLight.y * s * 0.22;
+  color += uSun * uGrassTip * vLight.y * s * 0.12;
 
   writeScene(addHaze(color, vBlade.z), defocus(vBlade.z));
 }`;
@@ -292,9 +295,9 @@ vec3 orient(vec3 p, vec2 bend) {
 void main() {
   float z = aPlace.y;
   vec2 root = vec2(aPlace.x * (z * uAspect / FOCAL * 1.05 + 0.1), z);
-  float gust = gustAt(root, 0.3);
+  float gust = gustAt(root);
   vec2 natural = vec2(cos(aLook.y), sin(aLook.y)) * 0.16;
-  vec2 bend = natural + bendAt(root, aPlace.z, aPlace.w, gust) * 0.8;
+  vec2 bend = natural + bendAt(root, aPlace.z, aPlace.w, gust) * 0.9;
   vec3 p = alongStem(root, aPlace.z, bend, aStem);
   vec3 normal = aNormal;
 
