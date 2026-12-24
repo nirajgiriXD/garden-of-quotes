@@ -177,9 +177,10 @@ export function tagLabels(quote: Quote | undefined): string[] {
   return quote.tags;
 }
 
-/** Title-cases a tag for display without mutating the underlying value. */
+/** A tag's display name: title-cased, with `any` spelled out. */
 export function formatTag(tag: string): string {
   if (tag === "") return tag;
+  if (tag === ANY_TAG) return "All tags";
 
   return tag[0].toUpperCase() + tag.slice(1);
 }

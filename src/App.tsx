@@ -95,6 +95,8 @@ const App = () => {
         <SiteHeader quotes={quotes} onSelectQuote={setChosenQuote} />
 
         <main className="mx-auto flex w-full max-w-208 flex-1 flex-col items-center justify-center px-4 pt-10 pb-28 sm:px-6 sm:pt-16">
+          <h1 className="sr-only">Garden of Quotes</h1>
+
           {status === "loading" && <QuoteCardSkeleton />}
 
           {status === "error" && (
@@ -145,9 +147,10 @@ const App = () => {
             />
           )}
 
-          {/* Announce quote changes to assistive technology. */}
+          {/* Announce loading and quote changes to assistive technology. */}
           <p aria-live="polite" className="sr-only">
-            {quote ? `${quote.quote} — ${authorLabel(quote)}` : ""}
+            {status === "loading" && "Loading quotes…"}
+            {status === "ready" && quote ? `${quote.quote} — ${authorLabel(quote)}` : ""}
           </p>
         </main>
       </div>

@@ -170,7 +170,7 @@ describe("App", () => {
     renderApp();
     await findQuoteText();
     await user.click(
-      screen.getByRole("button", { name: "Favourite quotes, 2 saved" }),
+      screen.getByRole("button", { name: "Favourites, 2 saved" }),
     );
 
     const menu = await screen.findByRole("dialog");
@@ -189,7 +189,7 @@ describe("App", () => {
     await findQuoteText();
 
     expect(
-      screen.getByRole("button", { name: "Favourite quotes, 0 saved" }),
+      screen.getByRole("button", { name: "Favourites, 0 saved" }),
     ).toBeInTheDocument();
   });
 

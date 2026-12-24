@@ -30,7 +30,7 @@ export function FavouritesMenu({
         <Button
           variant="outline"
           className="font-normal"
-          aria-label={`Favourite quotes, ${favourites.length} saved`}
+          aria-label={`Favourites, ${favourites.length} saved`}
         >
           <HeartIcon className="text-muted-foreground" />
           <span className="hidden sm:inline">Favourites</span>

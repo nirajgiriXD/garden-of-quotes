@@ -182,6 +182,7 @@ describe("display helpers", () => {
   it("title-cases tags for display", () => {
     expect(formatTag("wisdom")).toBe("Wisdom");
     expect(formatTag("")).toBe("");
+    expect(formatTag(ANY_TAG)).toBe("All tags");
   });
 
   it("renders shareable text", () => {
