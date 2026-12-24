@@ -90,7 +90,7 @@ dependencies, which keeps them directly unit-testable.
   - `"quote"`: The text of the quote.
   - `"author"`: The author of the quote (an empty string shows as `Unknown`).
   - `"tags"`: An array of tags associated with the quote (an empty array shows as `general`).
-  - `"id"`: A unique UUID. Make one for a new quote with `node -p "crypto.randomUUID()"`, and never change it afterwards, because visitors' favourites are saved by it.
+  - `"id"`: A unique 8-character id. Make one for a new quote with `node -p "crypto.randomUUID().slice(0, 8)"`, and never change it afterwards, because visitors' favourites are saved by it.
 
 ## Format Example
 
